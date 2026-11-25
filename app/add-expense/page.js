@@ -15,6 +15,8 @@ export default function AddExpense() {
   const [vendor, setVendor] = useState('')
   const [amount, setAmount] = useState('')
   const [date, setDate] = useState('')
+  const [type, setType] = useState('')
+  const [costForMonth, setCostForMonth] = useState('')
   const [year, setYear] = useState('')
   const [quarter, setQuarter] = useState('')
   const [project, setProject] = useState('')
@@ -52,7 +54,9 @@ export default function AddExpense() {
       !year ||
       !quarter ||
       !project ||
-      !purpose
+      !purpose ||
+      !type ||
+      !costForMonth
     ) {
       alert('Please fill all fields')
       return
@@ -62,6 +66,8 @@ export default function AddExpense() {
       vendor_name: vendor,
       amount: Number(amount),
       date,
+      type,
+      costForMonth,
       year,
       quarter,
       project,
@@ -88,6 +94,8 @@ export default function AddExpense() {
     setVendor(e.vendor_name)
     setAmount(e.amount)
     setDate(e.date)
+    setType(e.type || '')
+    setCostForMonth(e.costForMonth || '')
     setYear(e.year)
     setQuarter(e.quarter)
     setProject(e.project || '')
@@ -102,6 +110,8 @@ export default function AddExpense() {
       vendor_name: vendor,
       amount: Number(amount),
       date,
+      type,
+      costForMonth,
       year,
       quarter,
       project,
@@ -120,6 +130,8 @@ export default function AddExpense() {
     setVendor('')
     setAmount('')
     setDate('')
+    setType('')
+    setCostForMonth('')
     setYear('')
     setQuarter('')
     setProject('')
@@ -344,6 +356,34 @@ const availableMonths =
 
       <br /><br />
 
+      {/* Type */}
+      <select
+        value={type}
+        onChange={(e) => setType(e.target.value)}
+      >
+        <option value="">Select Type</option>
+        <option value="Consumed">Consumed</option>
+        <option value="Accrual">Accrual</option>
+        <option value="Reversal">Reversal</option>
+      </select>
+
+      <br /><br />
+
+      {/* Cost for Month */}
+      <select
+        value={costForMonth}
+        onChange={(e) => setCostForMonth(e.target.value)}
+      >
+        <option value="">Select Cost for Month</option>
+        {allMonths.map((month) => (
+        <option key={month.value} value={month.value}>
+        {month.label}
+        </option>
+        ))}
+      </select>
+
+      <br /><br />
+
       {editingId ? (
         <button onClick={handleUpdate}>
           Update
@@ -469,6 +509,8 @@ const availableMonths =
               <th>Currency</th>
               <th>Amount</th>
               <th>Date</th>
+              <th>Type</th>
+              <th>Cost for Month</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -484,6 +526,8 @@ const availableMonths =
                 <td>{e.currency}</td>
                 <td>{e.amount}</td>
                 <td>{e.date}</td>
+                <td>{e.type || '—'}</td>
+                <td>{allMonths.find((month) => month.value === e.costForMonth)?.label || '—'}</td>
 
                 <td>
                   <button onClick={() => handleEdit(e)}>

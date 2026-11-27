@@ -492,10 +492,6 @@ export default function ProjectionsPage() {
     setLeaveDays
   ] = useState(0)
 
-  const [
-    deductPersonalLeave,
-    setDeductPersonalLeave
-  ] = useState(true)
 
   const [
     fteFactor,
@@ -600,7 +596,13 @@ export default function ProjectionsPage() {
     projectedSpendSEK: true,
     actions: true
   })
-    useEffect(() => {
+  
+  const [
+  applyHolidayLeaveDeductions,
+  setApplyHolidayLeaveDeductions
+  ] = useState(true)
+    
+  useEffect(() => {
     loadData()
   }, [])
 
@@ -732,15 +734,9 @@ export default function ProjectionsPage() {
   const availableDays =
   Math.max(
     0,
-    Number(
-      workDays || 0
-    ) -
-      Number(
-        holidayDays || 0
-      ) -
-      (deductPersonalLeave
-        ? Number(leaveDays || 0)
-        : 0)
+    Number(workDays || 0) -
+      Number(holidayDays || 0) -
+      Number(leaveDays || 0)
   )
 
   const projectedBudget =
@@ -770,7 +766,6 @@ export default function ProjectionsPage() {
 
     setHolidayDays(0)
     setLeaveDays(0)
-    setDeductPersonalLeave(true)
     setFteFactor('1')
     setEditingId(null)
   }
@@ -805,7 +800,6 @@ export default function ProjectionsPage() {
       workDays,
       holidayDays,
       leaveDays,
-      deductPersonalLeave,
       availableDays,
 
       hoursPerDay,
@@ -875,10 +869,6 @@ export default function ProjectionsPage() {
       item.leaveDays || 0
     )
 
-    setDeductPersonalLeave(
-      item.deductPersonalLeave !== false
-    )
-    
     setFteFactor(
       item.fteFactor ?? '1'
     )
@@ -1044,14 +1034,14 @@ export default function ProjectionsPage() {
           )
 
         const availableDays =
-          Math.max(
-          0,
-            workDays -
-            holidayDays -
-            (item.deductPersonalLeave !== false
-            ? leaveDays
-            : 0)
-          )
+  applyHolidayLeaveDeductions
+    ? Math.max(
+        0,
+        workDays -
+          holidayDays -
+          leaveDays
+      )
+    : Math.max(0, workDays)
 
         const budget =
           availableDays *
@@ -1090,14 +1080,14 @@ export default function ProjectionsPage() {
       )
 
       const available =
-        Math.max(
+  applyHolidayLeaveDeductions
+    ? Math.max(
         0,
-          savedWorkDays -
+        savedWorkDays -
           savedHolidayDays -
-          (item.deductPersonalLeave !== false
-          ? savedLeaveDays
-          : 0)
+          savedLeaveDays
       )
+    : Math.max(0, savedWorkDays)
 
       const budget =
         available *
@@ -1187,15 +1177,15 @@ export default function ProjectionsPage() {
       )
 
     const availableDays =
-      Math.max(
-      0,
-      workDays -
-      holidayDays -
-      (item.deductPersonalLeave !== false
-        ? leaveDays
-        : 0)
+  applyHolidayLeaveDeductions
+    ? Math.max(
+        0,
+        workDays -
+          holidayDays -
+          leaveDays
       )
-
+    : Math.max(0, workDays)
+    
     const budget =
       availableDays *
       Number(
@@ -1877,27 +1867,6 @@ export default function ProjectionsPage() {
           />
         </div>
 
-<div>
-  <label style={fieldLabel}>
-    Deduct Personal Leave Days
-  </label>
-
-  <input
-    type="checkbox"
-    checked={deductPersonalLeave}
-    onChange={(e) =>
-      setDeductPersonalLeave(
-        e.target.checked
-      )
-    }
-  />
-
-  <span style={{ marginLeft: 8 }}>
-    {deductPersonalLeave
-      ? 'Yes — deduct confirmed personal leave'
-      : 'No — deduct company holidays only'}
-  </span>
-</div>
               
         <div>
           <label
@@ -2373,6 +2342,48 @@ export default function ProjectionsPage() {
           2
         )}
       </h2>
+
+      <div
+  style={{
+    margin: '15px 0',
+    padding: 12,
+    border: '1px solid #ddd',
+    borderRadius: 5
+  }}
+>
+  <label
+    style={{
+      fontWeight: 'bold',
+      cursor: 'pointer'
+    }}
+  >
+    <input
+      type="checkbox"
+      checked={applyHolidayLeaveDeductions}
+      onChange={(e) =>
+        setApplyHolidayLeaveDeductions(
+          e.target.checked
+        )
+      }
+      style={{
+        marginRight: 8
+      }}
+    />
+    Apply Company Holiday & Personal Leave Deductions
+  </label>
+
+  <p
+    style={{
+      margin: '8px 0 0',
+      fontSize: 13,
+      color: '#555'
+    }}
+  >
+    {applyHolidayLeaveDeductions
+      ? 'ON: Company holidays and confirmed personal leave are deducted from available working days.'
+      : 'OFF: Holiday and personal leave deductions are excluded. All eligible working days are used.'}
+  </p>
+</div>  
 
       <table
         border="1"

@@ -600,7 +600,7 @@ export default function ProjectionsPage() {
   const [
   applyHolidayLeaveDeductions,
   setApplyHolidayLeaveDeductions
-  ] = useState(true)
+  ] = useState(false)
     
   useEffect(() => {
     loadData()

@@ -499,6 +499,11 @@ export default function ProjectionsPage() {
   ] = useState('1')
 
   const [
+    commercialAdjustment,
+    setCommercialAdjustment
+  ] = useState('0')
+  
+  const [
     forexRates,
     setForexRates
   ] = useState([])
@@ -767,6 +772,7 @@ export default function ProjectionsPage() {
     setHolidayDays(0)
     setLeaveDays(0)
     setFteFactor('1')
+    setCommercialAdjustment('0')
     setEditingId(null)
   }
 
@@ -805,7 +811,8 @@ export default function ProjectionsPage() {
       hoursPerDay,
       manHourRate,
       currency,
-      fteFactor
+      fteFactor,
+      commercialAdjustment: Number(commercialAdjustment || 0)
     }
 
     if (editingId) {
@@ -871,6 +878,10 @@ export default function ProjectionsPage() {
 
     setFteFactor(
       item.fteFactor ?? '1'
+    )
+
+    setCommercialAdjustment(
+      String(item.commercialAdjustment ?? 0)
     )
   }
 
@@ -1060,7 +1071,18 @@ export default function ProjectionsPage() {
           holidayDays,
           leaveDays,
           availableDays,
-          budget
+          budget,
+          commercialAdjustment:
+            filterMonth === ''
+              ? Number(item.commercialAdjustment || 0)
+              : 0,
+          adjustedBudget:
+            budget +
+              (
+            filterMonth === ''
+              ? Number(item.commercialAdjustment || 0)
+              : 0
+              )
         }
       }
 
@@ -1120,7 +1142,18 @@ export default function ProjectionsPage() {
         availableDays:
           available,
 
-        budget
+        budget,
+        commercialAdjustment:
+          filterMonth === ''
+          ? Number(item.commercialAdjustment || 0)
+            : 0,
+        adjustedBudget:
+          budget +
+        (
+          filterMonth === ''
+          ? Number(item.commercialAdjustment || 0)
+            : 0
+        )
       }
     }
 
@@ -1203,7 +1236,18 @@ export default function ProjectionsPage() {
       holidayDays,
       leaveDays,
       availableDays,
-      budget
+      budget,
+      commercialAdjustment:
+        filterMonth === ''
+        ? Number(item.commercialAdjustment || 0)
+          : 0,
+      adjustedBudget:
+        budget +
+      (
+        filterMonth === ''
+        ? Number(item.commercialAdjustment || 0)
+          : 0
+      )
     }
   }
     function exportCSV(
@@ -1520,17 +1564,17 @@ export default function ProjectionsPage() {
     )
 
   const totalProjectedBudgetSEK =
-    filteredProjections.reduce(
-      (sum, item) =>
-        sum +
-        convertToSEK(
-          getProjectionDisplayMetrics(
-            item
-          ).budget,
-          item.currency
-        ),
-      0
+  filteredProjections.reduce((sum, item) => {
+    const metrics = getProjectionDisplayMetrics(item)
+
+    return (
+      sum +
+      convertToSEK(
+        metrics.adjustedBudget,
+        item.currency
+      )
     )
+  }, 0)
 
   const totalServiceSEK =
     filteredServiceProjections.reduce(
@@ -1946,6 +1990,31 @@ export default function ProjectionsPage() {
             }
           />
         </div>
+
+       <div>
+        <label 
+          style={fieldLabel}
+        >
+          Commercial Adjustment (Quarterly)
+        </label>
+
+        <input
+          type="number"
+          step="0.01"
+          value={commercialAdjustment}
+          onChange={(e) =>
+            setCommercialAdjustment(
+              e.target.value
+              )
+            }
+          />
+
+        <small>
+          Enter a positive or negative amount in the projection currency.
+        </small>
+        
+        </div>       
+              
       </div>
 
       {selectedResource &&

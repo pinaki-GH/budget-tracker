@@ -62,29 +62,65 @@ function isWeekday(date) {
   return day !== 0 && day !== 6
 }
 
+
 function parseDate(value) {
   if (!value) {
     return null
   }
 
-  const parts =
-    String(value).split('-').map(Number)
+  // Handle an existing Date object
+  if (value instanceof Date) {
+    return isNaN(value.getTime())
+      ? null
+      : new Date(
+          value.getFullYear(),
+          value.getMonth(),
+          value.getDate()
+        )
+  }
+
+  const parts = String(value)
+    .trim()
+    .split(/[-/]/)
+    .map(Number)
 
   if (
     parts.length !== 3 ||
-    !parts[0] ||
-    !parts[1] ||
-    !parts[2]
+    parts.some((part) => !Number.isFinite(part) || part <= 0)
   ) {
     return null
   }
 
-  return new Date(
-    parts[0],
-    parts[1] - 1,
-    parts[2]
-  )
+  let day
+  let month
+  let year
+
+  if (String(value).trim().split(/[-/]/)[0].length === 4) {
+    // YYYY-MM-DD
+    year = parts[0]
+    month = parts[1]
+    day = parts[2]
+  } else {
+    // DD-MM-YYYY
+    day = parts[0]
+    month = parts[1]
+    year = parts[2]
+  }
+
+  const date = new Date(year, month - 1, day)
+
+  // Reject invalid dates such as 31-02-2026
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return null
+  }
+
+  return date
 }
+
 
 function getDateKey(date) {
   return `${date.getFullYear()}-${String(

@@ -17,6 +17,7 @@ export default function AddExpense() {
   const [date, setDate] = useState('')
   const [type, setType] = useState('')
   const [costForMonth, setCostForMonth] = useState('')
+  const [costForYear, setCostForYear] = useState('')
   const [year, setYear] = useState('')
   const [quarter, setQuarter] = useState('')
   const [project, setProject] = useState('')
@@ -56,7 +57,8 @@ export default function AddExpense() {
       !project ||
       !purpose ||
       !type ||
-      !costForMonth
+      !costForMonth ||
+      !costForYear
     ) {
       alert('Please fill all fields')
       return
@@ -68,6 +70,7 @@ export default function AddExpense() {
       date,
       type,
       costForMonth,
+      costForYear,
       year,
       quarter,
       project,
@@ -96,6 +99,7 @@ export default function AddExpense() {
     setDate(e.date)
     setType(e.type || '')
     setCostForMonth(e.costForMonth || '')
+    setCostForYear(e.costForYear || '')
     setYear(e.year)
     setQuarter(e.quarter)
     setProject(e.project || '')
@@ -112,6 +116,7 @@ export default function AddExpense() {
       date,
       type,
       costForMonth,
+      costForYear,
       year,
       quarter,
       project,
@@ -132,6 +137,7 @@ export default function AddExpense() {
     setDate('')
     setType('')
     setCostForMonth('')
+    setCostForYear('')
     setYear('')
     setQuarter('')
     setProject('')
@@ -431,6 +437,19 @@ const availableMonths =
       </select>
 
       <br /><br />
+
+      {/* Cost for Year */}
+<select
+  value={costForYear}
+  onChange={(e) => setCostForYear(e.target.value)}
+>
+  <option value="">Select Cost for Year</option>
+  <option value="2025">2025</option>
+  <option value="2026">2026</option>
+  <option value="2027">2027</option>
+</select>
+
+<br /><br />    
 
       {editingId ? (
         <button onClick={handleUpdate}>

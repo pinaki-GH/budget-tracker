@@ -713,6 +713,7 @@ const availableMonths =
               <th>Date</th>
               <th>Type</th>
               <th>Cost for Month</th>
+              <th>Cost for Year</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -730,6 +731,7 @@ const availableMonths =
                 <td>{e.date}</td>
                 <td>{e.type || '—'}</td>
                 <td>{allMonths.find((month) => month.value === e.costForMonth)?.label || '—'}</td>
+                <td>{e.costForYear || '—'}</td>
 
                 <td>
                   <button onClick={() => handleEdit(e)}>

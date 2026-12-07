@@ -236,20 +236,15 @@ const availableMonths =
       .join(' | ')
 
   
+  
   // Monthly Consumed Expense Chart
-  // Uses Cost for Month, not booking Date
-
-  const chartMonths = (
-    filterMonth
-      ? allMonths.filter(
-          (month) => month.value === filterMonth
-        )
-      : availableMonths
-  )
+  // Groups by Cost for Year and Cost for Month
 
   const chartExpenses = expenses.filter((e) => {
     return (
       e.type === 'Consumed' &&
+      e.costForYear &&
+      e.costForMonth &&
       (!filterYear || e.year === filterYear) &&
       (!filterQuarter || e.quarter === filterQuarter) &&
       (!filterMonth || e.costForMonth === filterMonth) &&
@@ -266,11 +261,42 @@ const availableMonths =
     )
   })
 
-  const monthlyConsumedTotals = chartMonths.map((month) => ({
-    value: month.value,
-    label: month.label,
+  const chartPeriods = [
+    ...new Set(
+      chartExpenses.map(
+        (e) => `${e.costForYear}-${e.costForMonth}`
+      )
+    )
+  ]
+    .map((periodKey) => {
+      const [year, month] = periodKey.split('-')
+
+      const monthInfo = allMonths.find(
+        (item) => item.value === month
+      )
+
+      return {
+        value: periodKey,
+        year,
+        month,
+        label: monthInfo
+          ? `${monthInfo.label} ${year}`
+          : periodKey
+      }
+    })
+    .sort((a, b) =>
+      a.value.localeCompare(b.value)
+    )
+
+  const monthlyConsumedTotals = chartPeriods.map((period) => ({
+    value: period.value,
+    label: period.label,
     amount: chartExpenses
-      .filter((e) => e.costForMonth === month.value)
+      .filter(
+        (e) =>
+          e.costForYear === period.year &&
+          e.costForMonth === period.month
+      )
       .reduce(
         (total, e) => total + Number(e.amount || 0),
         0
@@ -281,6 +307,7 @@ const availableMonths =
     0,
     ...monthlyConsumedTotals.map((month) => month.amount)
   )
+
 
 
   return (

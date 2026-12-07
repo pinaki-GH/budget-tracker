@@ -543,27 +543,7 @@ const availableMonths =
         </button>
       </div>
 
-      {filteredExpenses.length === 0 ? (
-        <p>No expenses found</p>
-      ) : (
-        <table border="1" cellPadding="8">
-          <thead>
-            <tr>
-              <th>Vendor</th>
-              <th>Year</th>
-              <th>Quarter</th>
-              <th>Project</th>
-              <th>Purpose</th>
-              <th>Currency</th>
-              <th>Amount</th>
-              <th>Date</th>
-              <th>Type</th>
-              <th>Cost for Month</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-
-        
+      
       {/* Monthly Consumed Expenses Chart */}
       <div
         style={{
@@ -671,8 +651,27 @@ const availableMonths =
         </p>
       </div>
 
-        
-          <tbody>
+      {filteredExpenses.length === 0 ? (
+        <p>No expenses found</p>
+      ) : (
+        <table border="1" cellPadding="8">
+          <thead>
+            <tr>
+              <th>Vendor</th>
+              <th>Year</th>
+              <th>Quarter</th>
+              <th>Project</th>
+              <th>Purpose</th>
+              <th>Currency</th>
+              <th>Amount</th>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Cost for Month</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+        <tbody>
             {filteredExpenses.map((e) => (
               <tr key={e.id}>
                 <td>{e.vendor_name}</td>

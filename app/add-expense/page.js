@@ -26,6 +26,7 @@ export default function AddExpense() {
 
   const [expenses, setExpenses] = useState([])
   const [editingId, setEditingId] = useState(null)
+  const [inlineEdit, setInlineEdit] = useState(null)
 
   // Filters
   const [filterYear, setFilterYear] = useState('')
@@ -106,6 +107,58 @@ export default function AddExpense() {
     setPurpose(e.purpose)
     setCurrency(e.currency)
   }
+
+  const handleInlineEdit = (e) => {
+  setInlineEdit({
+    id: e.id,
+    vendor_name: e.vendor_name || '',
+    year: e.year || '',
+    quarter: e.quarter || '',
+    project: e.project || '',
+    purpose: e.purpose || '',
+    currency: e.currency || 'INR',
+    amount: e.amount ?? '',
+    date: e.date || '',
+    type: e.type || '',
+    costForMonth: e.costForMonth || '',
+    costForYear: e.costForYear || ''
+  })
+}
+
+const handleInlineChange = (field, value) => {
+  setInlineEdit((current) => ({
+    ...current,
+    [field]: value
+  }))
+}
+
+const handleInlineSave = () => {
+  if (!inlineEdit) return
+
+  if (
+    !inlineEdit.vendor_name ||
+    inlineEdit.amount === '' ||
+    !inlineEdit.date ||
+    !inlineEdit.year ||
+    !inlineEdit.quarter ||
+    !inlineEdit.project ||
+    !inlineEdit.purpose ||
+    !inlineEdit.type ||
+    !inlineEdit.costForMonth ||
+    !inlineEdit.costForYear
+  ) {
+    alert('Please fill all fields')
+    return
+  }
+
+  updateExpense({
+    ...inlineEdit,
+    amount: Number(inlineEdit.amount)
+  })
+
+  setInlineEdit(null)
+  loadExpenses()
+}
 
   const handleUpdate = () => {
 
@@ -719,34 +772,110 @@ const availableMonths =
           </thead>
 
         <tbody>
-            {filteredExpenses.map((e) => (
-              <tr key={e.id}>
-                <td>{e.vendor_name}</td>
-                <td>{e.year}</td>
-                <td>{e.quarter}</td>
-                <td>{e.project}</td>
-                <td>{e.purpose}</td>
-                <td>{e.currency}</td>
-                <td>{e.amount}</td>
-                <td>{e.date}</td>
-                <td>{e.type || '—'}</td>
-                <td>{allMonths.find((month) => month.value === e.costForMonth)?.label || '—'}</td>
-                <td>{e.costForYear || '—'}</td>
+            {filteredExpenses.map((e) => {
+  const isEditing = inlineEdit?.id === e.id
 
-                <td>
-                  <button onClick={() => handleEdit(e)}>
-                    Edit
-                  </button>
+  const textInput = (field, type = 'text') => (
+    <input
+      type={type}
+      value={inlineEdit[field]}
+      onChange={(event) => handleInlineChange(field, event.target.value)}
+      style={{ width: '110px' }}
+    />
+  )
 
-                  <button
-                    onClick={() => handleDelete(e.id)}
-                    style={{ marginLeft: 5 }}
-                  >
-                    Delete
-                  </button>
-                </td>
-              </tr>
-            ))}
+  const selectInput = (field, options) => (
+    <select
+      value={inlineEdit[field]}
+      onChange={(event) => handleInlineChange(field, event.target.value)}
+      style={{ width: '110px' }}
+    >
+      <option value="">Select</option>
+      {options.map((option) => (
+        <option key={option.value} value={option.value}>
+          {option.label}
+        </option>
+      ))}
+    </select>
+  )
+
+  return (
+    <tr key={e.id}>
+      <td>{isEditing ? textInput('vendor_name') : e.vendor_name}</td>
+
+      <td>
+        {isEditing
+          ? selectInput('year', ['2025', '2026', '2027'].map(v => ({ value: v, label: v })))
+          : e.year}
+      </td>
+
+      <td>
+        {isEditing
+          ? selectInput('quarter', ['Q1', 'Q2', 'Q3', 'Q4'].map(v => ({ value: v, label: v })))
+          : e.quarter}
+      </td>
+
+      <td>{isEditing ? textInput('project') : e.project}</td>
+      <td>{isEditing ? textInput('purpose') : e.purpose}</td>
+
+      <td>
+        {isEditing
+          ? selectInput('currency', [
+              { value: 'INR', label: 'INR' },
+              { value: 'USD', label: 'USD' },
+              { value: 'EUR', label: 'EUR' },
+              { value: 'SEK', label: 'SEK' }
+            ])
+          : e.currency}
+      </td>
+
+      <td>{isEditing ? textInput('amount', 'number') : e.amount}</td>
+      <td>{isEditing ? textInput('date', 'date') : e.date}</td>
+
+      <td>
+        {isEditing
+          ? selectInput('type', ['Consumed', 'Accrual', 'Reversal'].map(v => ({ value: v, label: v })))
+          : e.type || '—'}
+      </td>
+
+      <td>
+        {isEditing
+          ? selectInput('costForMonth', allMonths.map(m => ({ value: m.value, label: m.label })))
+          : allMonths.find(m => m.value === e.costForMonth)?.label || '—'}
+      </td>
+
+      <td>
+        {isEditing
+          ? selectInput('costForYear', ['2025', '2026', '2027'].map(v => ({ value: v, label: v })))
+          : e.costForYear || '—'}
+      </td>
+
+      <td>
+        {isEditing ? (
+          <>
+            <button onClick={handleInlineSave}>Save</button>
+            <button
+              onClick={() => setInlineEdit(null)}
+              style={{ marginLeft: 5 }}
+            >
+              Cancel
+            </button>
+          </>
+        ) : (
+          <>
+            <button onClick={() => handleInlineEdit(e)}>Edit</button>
+            <button
+              onClick={() => handleDelete(e.id)}
+              style={{ marginLeft: 5 }}
+            >
+              Delete
+            </button>
+          </>
+        )}
+      </td>
+    </tr>
+  )
+})}
           </tbody>
         </table>
       )}

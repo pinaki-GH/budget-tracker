@@ -229,6 +229,54 @@ const availableMonths =
       )
       .join(' | ')
 
+  
+  // Monthly Consumed Expense Chart
+  // Uses Cost for Month, not booking Date
+
+  const chartMonths = (
+    filterMonth
+      ? allMonths.filter(
+          (month) => month.value === filterMonth
+        )
+      : availableMonths
+  )
+
+  const chartExpenses = expenses.filter((e) => {
+    return (
+      e.type === 'Consumed' &&
+      (!filterYear || e.year === filterYear) &&
+      (!filterQuarter || e.quarter === filterQuarter) &&
+      (!filterMonth || e.costForMonth === filterMonth) &&
+      (
+        filterProject === 'All Projects' ||
+        e.project === filterProject
+      ) &&
+      (
+        !filterPurpose ||
+        String(e.purpose || '')
+          .toLowerCase()
+          .includes(filterPurpose.toLowerCase())
+      )
+    )
+  })
+
+  const monthlyConsumedTotals = chartMonths.map((month) => ({
+    value: month.value,
+    label: month.label,
+    amount: chartExpenses
+      .filter((e) => e.costForMonth === month.value)
+      .reduce(
+        (total, e) => total + Number(e.amount || 0),
+        0
+      )
+  }))
+
+  const maxMonthlyConsumed = Math.max(
+    0,
+    ...monthlyConsumedTotals.map((month) => month.amount)
+  )
+
+
   return (
     <div style={{ padding: 20 }}>
 
@@ -515,6 +563,115 @@ const availableMonths =
             </tr>
           </thead>
 
+        
+      {/* Monthly Consumed Expenses Chart */}
+      <div
+        style={{
+          margin: '25px 0',
+          padding: 20,
+          border: '1px solid #ddd',
+          borderRadius: 8
+        }}
+      >
+        <h2>Monthly Consumed Expenses (SEK)</h2>
+
+        <p style={{ color: '#666', fontSize: 13 }}>
+          Based on Cost for Month. Only Consumed expenses are included.
+        </p>
+
+        {chartExpenses.length === 0 ? (
+          <p>No Consumed expenses found for the selected filters.</p>
+        ) : (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'flex-end',
+              gap: 12,
+              height: 280,
+              padding: '20px 10px 0',
+              overflowX: 'auto',
+              borderBottom: '1px solid #999'
+            }}
+          >
+            {monthlyConsumedTotals.map((month) => {
+              const barHeight =
+                maxMonthlyConsumed > 0
+                  ? (month.amount / maxMonthlyConsumed) * 200
+                  : 0
+
+              return (
+                <div
+                  key={month.value}
+                  style={{
+                    minWidth: 65,
+                    flex: 1,
+                    height: '100%',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'flex-end',
+                    alignItems: 'center'
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: 11,
+                      marginBottom: 5,
+                      whiteSpace: 'nowrap'
+                    }}
+                  >
+                    {month.amount.toLocaleString(
+                      'en-IN',
+                      {
+                        minimumFractionDigits: 0,
+                        maximumFractionDigits: 2
+                      }
+                    )}
+                  </span>
+
+                  <div
+                    title={`${month.label}: SEK ${month.amount.toFixed(2)}`}
+                    style={{
+                      width: '70%',
+                      height: `${barHeight}px`,
+                      minHeight: month.amount > 0 ? 2 : 0,
+                      backgroundColor: '#2878B5',
+                      borderRadius: '4px 4px 0 0'
+                    }}
+                  />
+
+                  <span
+                    style={{
+                      fontSize: 12,
+                      marginTop: 8,
+                      whiteSpace: 'nowrap'
+                    }}
+                  >
+                    {month.label.substring(0, 3)}
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+        )}
+
+        <p
+          style={{
+            textAlign: 'right',
+            fontWeight: 'bold',
+            marginTop: 12
+          }}
+        >
+          Total: SEK{' '}
+          {monthlyConsumedTotals
+            .reduce((sum, month) => sum + month.amount, 0)
+            .toLocaleString('en-IN', {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2
+            })}
+        </p>
+      </div>
+
+        
           <tbody>
             {filteredExpenses.map((e) => (
               <tr key={e.id}>

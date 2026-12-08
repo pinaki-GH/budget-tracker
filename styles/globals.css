@@ -161,3 +161,37 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Expense Tracking navigation */
+
+.expense-navigation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #172b4d;
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 26px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+}
+
+.expense-navigation a {
+  text-decoration: none;
+}
+
+.expense-navigation button {
+  background: transparent;
+  color: #e2eaf5;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 10px 15px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.expense-navigation button:hover {
+  background: #315b91;
+  border-color: #315b91;
+}

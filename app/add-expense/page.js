@@ -300,6 +300,7 @@ const availableMonths =
       e.costForMonth &&
       (!filterYear || e.year === filterYear) &&
       (!filterQuarter || e.quarter === filterQuarter) &&
+      (!filterQuarter || quarterMonths[filterQuarter]?.some((month) => month.value === e.costForMonth)) &&
       (!filterMonth || e.costForMonth === filterMonth) &&
       (
         filterProject === 'All Projects' ||

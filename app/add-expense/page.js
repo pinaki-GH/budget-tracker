@@ -200,7 +200,7 @@ const handleInlineSave = () => {
   }
 
   const clearFilters = () => {
-  setFilterYear('')
+  setFilterYear(String(new Date().getFullYear()))
   setFilterQuarter('')
   setFilterMonth('')
   setFilterProject('All Projects')

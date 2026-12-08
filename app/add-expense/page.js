@@ -701,7 +701,7 @@ const availableMonths =
                 >
                   <span
                     style={{
-                      fontSize: 11,
+                      fontSize: 14,
                       marginBottom: 5,
                       whiteSpace: 'nowrap'
                     }}
@@ -709,6 +709,7 @@ const availableMonths =
                     {month.amount.toLocaleString(
                       'en-IN',
                       {
+                        useGrouping: false,
                         minimumFractionDigits: 0,
                         maximumFractionDigits: 2
                       }
@@ -733,7 +734,7 @@ const availableMonths =
                       whiteSpace: 'nowrap'
                     }}
                   >
-                    {month.label.substring(0, 3)}
+                    {month.label}
                   </span>
                 </div>
               )

@@ -664,7 +664,7 @@ const availableMonths =
         <h2>Monthly Consumed Expenses (SEK)</h2>
 
         <p style={{ color: '#666', fontSize: 13 }}>
-          Based on Cost for Month. Only Consumed expenses are included.
+          Based on Cost for Month. Only Consumed & Reversal-Correction expenses are included.
         </p>
 
         {chartExpenses.length === 0 ? (

@@ -654,8 +654,7 @@ const availableMonths =
           Clear Filter
         </button>
       </div>
-      </div>
-
+     
       
       {/* Monthly Consumed Expenses Chart */}
 
@@ -889,5 +888,6 @@ const availableMonths =
         </table>
       )}
     </div>
+ </div>
   )
 }

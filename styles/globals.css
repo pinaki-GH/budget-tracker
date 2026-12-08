@@ -204,3 +204,27 @@ body {
   margin-bottom: 28px;
   box-shadow: 0 3px 12px rgba(15, 23, 42, .04);
 }
+
+.expense-chart-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 24px;
+  margin: 24px 0;
+}
+
+.expense-chart-card h2 {
+  color: #172b4d;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.expense-chart-card p {
+  color: #64748b;
+}
+
+.expense-chart-card > p:last-child {
+  color: #172b4d;
+  font-size: 15px;
+  font-weight: 700;
+}

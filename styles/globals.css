@@ -228,3 +228,59 @@ body {
   font-size: 15px;
   font-weight: 700;
 }
+
+/* Application Header */
+.app-header {
+  background: #172b4d;
+  color: #ffffff;
+  padding: 18px 24px 14px;
+  border-radius: 12px 12px 0 0;
+  margin-top: 0;
+}
+
+.app-header h1 {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.app-header p {
+  color: #d5e2f2;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Navigation Panel */
+.expense-navigation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #f1f5f9;
+  padding: 14px;
+  border: 1px solid #dce3ec;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  margin-bottom: 26px;
+  box-shadow: none;
+}
+
+.expense-navigation a {
+  text-decoration: none;
+}
+
+.expense-navigation button {
+  background: #172b4d;
+  color: #ffffff;
+  border: 1px solid #172b4d;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.expense-navigation button:hover {
+  background: #315b91;
+  border-color: #315b91;
+}

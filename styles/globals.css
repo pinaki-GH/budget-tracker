@@ -203,6 +203,9 @@ body {
   padding: 26px;
   margin-bottom: 28px;
   box-shadow: 0 3px 12px rgba(15, 23, 42, .04);
+  max-height: 75vh;
+  overflow-y: auto;
+  overflow-x: auto;
 }
 
 .expense-chart-card {

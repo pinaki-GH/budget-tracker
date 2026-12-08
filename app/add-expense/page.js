@@ -409,135 +409,131 @@ const availableMonths =
   <h2>{editingId ? 'Edit Expense Details' : 'Enter Expense Details'}</h2>
   <div className="expense-form-grid">
 
-      {/* Vendor */}
-      <input
-        placeholder="Vendor"
-        value={vendor}
-        onChange={(e) => setVendor(e.target.value)}
-      />
+      
+<div className="expense-form-field">
+  <label htmlFor="vendor">Vendor</label>
+  <input
+    id="vendor"
+    placeholder="Enter vendor name"
+    value={vendor}
+    onChange={(e) => setVendor(e.target.value)}
+  />
+</div>
 
-      <br /><br />
+<div className="expense-form-field">
+  <label htmlFor="year">Expense Year</label>
+  <select id="year" value={year} onChange={(e) => setYear(e.target.value)}>
+    <option value="">Select Year</option>
+    <option>2025</option>
+    <option>2026</option>
+    <option>2027</option>
+  </select>
+</div>
 
-      {/* Year */}
-      <select
-        value={year}
-        onChange={(e) => setYear(e.target.value)}
-      >
-        <option value="">Select Year</option>
-        <option>2025</option>
-        <option>2026</option>
-        <option>2027</option>
-      </select>
+<div className="expense-form-field">
+  <label htmlFor="quarter">Quarter</label>
+  <select id="quarter" value={quarter} onChange={(e) => setQuarter(e.target.value)}>
+    <option value="">Select Quarter</option>
+    <option>Q1</option>
+    <option>Q2</option>
+    <option>Q3</option>
+    <option>Q4</option>
+  </select>
+</div>
 
-      <br /><br />
+<div className="expense-form-field">
+  <label htmlFor="project">Project</label>
+  <input
+    id="project"
+    placeholder="Enter project"
+    value={project}
+    onChange={(e) => setProject(e.target.value)}
+  />
+</div>
 
-      {/* Quarter */}
-      <select
-        value={quarter}
-        onChange={(e) => setQuarter(e.target.value)}
-      >
-        <option value="">Select Quarter</option>
-        <option>Q1</option>
-        <option>Q2</option>
-        <option>Q3</option>
-        <option>Q4</option>
-      </select>
+<div className="expense-form-field">
+  <label htmlFor="purpose">Purpose / Project</label>
+  <input
+    id="purpose"
+    placeholder="Enter expense purpose"
+    value={purpose}
+    onChange={(e) => setPurpose(e.target.value)}
+  />
+</div>
 
-      <br /><br />
+<div className="expense-form-field">
+  <label htmlFor="currency">Currency</label>
+  <select id="currency" value={currency} onChange={(e) => setCurrency(e.target.value)}>
+    <option value="INR">₹ INR</option>
+    <option value="USD">$ USD</option>
+    <option value="EUR">€ EUR</option>
+    <option value="SEK">kr SEK</option>
+  </select>
+</div>
 
-      {/* Project */}
-      <input
-        placeholder="Project"
-        value={project}
-        onChange={(e) => setProject(e.target.value)}
-      />
+<div className="expense-form-field">
+  <label htmlFor="amount">Amount</label>
+  <input
+    id="amount"
+    placeholder="Enter amount"
+    type="number"
+    value={amount}
+    onChange={(e) => setAmount(e.target.value)}
+  />
+</div>
 
-      <br /><br />
+<div className="expense-form-field">
+  <label htmlFor="date">Booking Date</label>
+  <input
+    id="date"
+    type="date"
+    value={date}
+    onChange={(e) => setDate(e.target.value)}
+  />
+</div>
 
-      {/* Purpose */}
-      <input
-        placeholder="Purpose / Project"
-        value={purpose}
-        onChange={(e) => setPurpose(e.target.value)}
-      />
+<div className="expense-form-field">
+  <label htmlFor="type">Expense Type</label>
+  <select id="type" value={type} onChange={(e) => setType(e.target.value)}>
+    <option value="">Select Type</option>
+    <option value="Consumed">Consumed</option>
+    <option value="Accrual">Accrual</option>
+    <option value="Reversal - Accrual">Reversal - Accrual</option>
+    <option value="Reversal - Correction">Reversal - Correction</option>
+  </select>
+</div>
 
-      <br /><br />
-
-      {/* Currency */}
-      <select
-        value={currency}
-        onChange={(e) => setCurrency(e.target.value)}
-      >
-        <option value="INR">₹ INR</option>
-        <option value="USD">$ USD</option>
-        <option value="EUR">€ EUR</option>
-        <option value="SEK">kr SEK</option>
-      </select>
-
-      <br /><br />
-
-      {/* Amount */}
-      <input
-        placeholder="Amount"
-        type="number"
-        value={amount}
-        onChange={(e) => setAmount(e.target.value)}
-      />
-
-      <br /><br />
-
-      {/* Date */}
-      <input
-        type="date"
-        value={date}
-        onChange={(e) => setDate(e.target.value)}
-      />
-
-      <br /><br />
-
-      {/* Type */}
-      <select
-        value={type}
-        onChange={(e) => setType(e.target.value)}
-      >
-        <option value="">Select Type</option>
-        <option value="Consumed">Consumed</option>
-        <option value="Accrual">Accrual</option>
-        <option value="Reversal - Accrual">Reversal - Accrual</option>
-        <option value="Reversal - Correction">Reversal - Correction</option>
-      </select>
-
-      <br /><br />
-
-      {/* Cost for Month */}
-      <select
-        value={costForMonth}
-        onChange={(e) => setCostForMonth(e.target.value)}
-      >
-        <option value="">Select Cost for Month</option>
-        {allMonths.map((month) => (
-        <option key={month.value} value={month.value}>
+<div className="expense-form-field">
+  <label htmlFor="costForMonth">Cost for Month</label>
+  <select
+    id="costForMonth"
+    value={costForMonth}
+    onChange={(e) => setCostForMonth(e.target.value)}
+  >
+    <option value="">Select Cost for Month</option>
+    {allMonths.map((month) => (
+      <option key={month.value} value={month.value}>
         {month.label}
-        </option>
-        ))}
-      </select>
+      </option>
+    ))}
+  </select>
+</div>
 
-      <br /><br />
+<div className="expense-form-field">
+  <label htmlFor="costForYear">Cost for Year</label>
+  <select
+    id="costForYear"
+    value={costForYear}
+    onChange={(e) => setCostForYear(e.target.value)}
+  >
+    <option value="">Select Cost for Year</option>
+    <option value="2025">2025</option>
+    <option value="2026">2026</option>
+    <option value="2027">2027</option>
+  </select>
+</div>
 
-      {/* Cost for Year */}
-<select
-  value={costForYear}
-  onChange={(e) => setCostForYear(e.target.value)}
->
-  <option value="">Select Cost for Year</option>
-  <option value="2025">2025</option>
-  <option value="2026">2026</option>
-  <option value="2027">2027</option>
-</select>
-
-<br /><br />    
-
-        </div>
+      </div>
 
   <div className="expense-form-actions">
     {editingId ? (

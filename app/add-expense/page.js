@@ -368,7 +368,7 @@ const availableMonths =
     <div className="expense-page">
 
       {/* Navigation */}
-      <div style={{ marginBottom: 20 }}>
+      <div className="expense-navigation">
         <Link href="/">
           <button>Dashboard</button>
         </Link>

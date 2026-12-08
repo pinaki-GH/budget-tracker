@@ -557,7 +557,7 @@ const availableMonths =
     <div className="expense-table-card">
     
       <h2>
-        Saved Expenses
+        Net Expenses
         {expenseTotalsText &&
           ` (${expenseTotalsText})`}
       </h2>

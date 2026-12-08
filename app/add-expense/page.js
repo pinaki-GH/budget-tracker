@@ -546,6 +546,8 @@ const availableMonths =
 
       <hr style={{ margin: '30px 0' }} />
 
+    <div className="expense-table-card">
+    
       <h2>
         Saved Expenses
         {expenseTotalsText &&
@@ -643,6 +645,7 @@ const availableMonths =
         >
           Clear Filter
         </button>
+      </div>
       </div>
 
       

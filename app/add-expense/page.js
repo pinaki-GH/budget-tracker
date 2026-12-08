@@ -650,14 +650,9 @@ const availableMonths =
 
       
       {/* Monthly Consumed Expenses Chart */}
-      <div
-        style={{
-          margin: '25px 0',
-          padding: 20,
-          border: '1px solid #ddd',
-          borderRadius: 8
-        }}
-      >
+
+        <div className="expense-chart-card">
+          
         <h2>Monthly Consumed Expenses (SEK)</h2>
 
         <p style={{ color: '#666', fontSize: 13 }}>

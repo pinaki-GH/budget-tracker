@@ -731,6 +731,7 @@ const availableMonths =
                     style={{
                       fontSize: 12,
                       marginTop: 8,
+                      marginBottom: 12,
                       whiteSpace: 'nowrap'
                     }}
                   >
@@ -753,6 +754,7 @@ const availableMonths =
           {monthlyConsumedTotals
             .reduce((sum, month) => sum + month.amount, 0)
             .toLocaleString('en-IN', {
+              useGrouping: false,
               minimumFractionDigits: 2,
               maximumFractionDigits: 2
             })}

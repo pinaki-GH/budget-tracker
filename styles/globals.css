@@ -109,3 +109,54 @@ body {
   box-sizing: border-box;
 }
 
+
+/* Expense form layout */
+
+.expense-form-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 26px;
+  margin-bottom: 28px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.expense-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+}
+
+.expense-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.expense-form-field label {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.expense-form-field input,
+.expense-form-field select {
+  width: 100%;
+  min-height: 42px;
+}
+
+.expense-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+@media (max-width: 700px) {
+  .expense-page {
+    padding: 16px;
+  }
+
+  .expense-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

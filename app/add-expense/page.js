@@ -405,7 +405,13 @@ const availableMonths =
         
       </div>
 
-      <h1>{editingId ? 'Edit Expense' : 'Expense Tracking (based on Actual Consumption)'}</h1>
+      <h1>{editingId ? 'Edit Expense' : 'Expense Tracking'}</h1>
+
+{!editingId && (
+  <p className="expense-page-subtitle">
+    Based on Actual Consumption
+  </p>
+)}
 
       <div className="expense-form-card">
   <h2>{editingId ? 'Edit Expense Details' : 'Enter Expense Details'}</h2>

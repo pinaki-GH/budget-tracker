@@ -346,3 +346,31 @@ body {
   padding: 9px 14px;
   white-space: nowrap;
 }
+
+/* Improve inline edit layout */
+.expense-table-card td:last-child {
+  width: 190px;
+  min-width: 190px;
+  white-space: nowrap;
+}
+
+.expense-table-card td:last-child button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 65px;
+  padding: 8px 10px;
+  margin: 2px 5px 2px 0;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.expense-table-card td input,
+.expense-table-card td select {
+  min-width: 120px;
+}
+
+.expense-table-card td:nth-child(5) input {
+  min-width: 170px;
+}

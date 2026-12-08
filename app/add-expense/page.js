@@ -757,7 +757,8 @@ const availableMonths =
             })}
         </p>
       </div>
-
+          
+      <div className="expense-table-scroll">
       {filteredExpenses.length === 0 ? (
         <p>No expenses found</p>
       ) : (
@@ -887,6 +888,7 @@ const availableMonths =
           </tbody>
         </table>
       )}
+    </div>    
     </div>
  </div>
   )

@@ -665,7 +665,7 @@ const availableMonths =
 
         <div className="expense-chart-card">
           
-        <h2>Monthly Consumed Expenses (SEK)</h2>
+        <h2>Monthly Consumed Expenses (SEK) - {filterYear || 'All Years'}</h2>
 
         <p style={{ color: '#666', fontSize: 13 }}>
           Based on Cost for Month. Only Consumed & Reversal-Correction expenses are included.

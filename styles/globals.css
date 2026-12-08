@@ -195,3 +195,12 @@ body {
   background: #315b91;
   border-color: #315b91;
 }
+
+.expense-table-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 26px;
+  margin-bottom: 28px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, .04);
+}

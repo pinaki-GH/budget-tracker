@@ -316,32 +316,37 @@ const availableMonths =
     )
   })
 
-  const chartPeriods = [
-    ...new Set(
-      chartExpenses.map(
-        (e) => `${e.costForYear}-${e.costForMonth}`
+  const chartPeriods = filterYear
+  ? allMonths.map((month) => ({
+      value: `${filterYear}-${month.value}`,
+      year: filterYear,
+      month: month.value,
+      label: `${month.label} ${filterYear}`
+    }))
+  : [
+      ...new Set(
+        chartExpenses.map(
+          (e) => `${e.costForYear}-${e.costForMonth}`
+        )
       )
-    )
-  ]
-    .map((periodKey) => {
-      const [year, month] = periodKey.split('-')
+    ]
+      .map((periodKey) => {
+        const [year, month] = periodKey.split('-')
 
-      const monthInfo = allMonths.find(
-        (item) => item.value === month
-      )
+        const monthInfo = allMonths.find(
+          (item) => item.value === month
+        )
 
-      return {
-        value: periodKey,
-        year,
-        month,
-        label: monthInfo
-          ? `${monthInfo.label} ${year}`
-          : periodKey
-      }
-    })
-    .sort((a, b) =>
-      a.value.localeCompare(b.value)
-    )
+        return {
+          value: periodKey,
+          year,
+          month,
+          label: monthInfo
+            ? `${monthInfo.label} ${year}`
+            : periodKey
+        }
+      })
+      .sort((a, b) => a.value.localeCompare(b.value))
 
   const monthlyConsumedTotals = chartPeriods.map((period) => ({
     value: period.value,
@@ -706,7 +711,7 @@ const availableMonths =
                       whiteSpace: 'nowrap'
                     }}
                   >
-                    {month.amount.toLocaleString(
+                    {month.amount > 0 && month.amount.toLocaleString(
                       'en-IN',
                       {
                         useGrouping: false,

@@ -2,3 +2,110 @@ body {
   font-family: Arial, sans-serif;
   padding: 20px;
 }
+
+
+/* =================================
+   Expense Tracking - Professional UI
+================================= */
+
+.expense-page {
+  min-height: 100vh;
+  padding: 28px;
+  background: #f4f7fb;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.expense-page h1 {
+  color: #172b4d;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 20px 0 28px;
+}
+
+.expense-page h2 {
+  color: #172b4d;
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.expense-page button {
+  background: #245b91;
+  color: #ffffff;
+  border: 1px solid #245b91;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.expense-page button:hover {
+  background: #19466f;
+}
+
+.expense-page input,
+.expense-page select {
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 8px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+}
+
+.expense-page input:focus,
+.expense-page select:focus {
+  outline: none;
+  border-color: #397bb5;
+  box-shadow: 0 0 0 3px rgba(57, 123, 181, 0.12);
+}
+
+.expense-page hr {
+  border: 0;
+  border-top: 1px solid #dce3ec;
+}
+
+.expense-page table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.expense-page th {
+  background: #eaf0f7;
+  color: #263d59;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.expense-page th,
+.expense-page td {
+  padding: 11px 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.expense-page tbody tr:hover {
+  background: #f7faff;
+}
+
+.expense-page td input,
+.expense-page td select {
+  max-width: 100%;
+  min-width: 100px;
+  font-size: 12px;
+}
+
+.expense-page > div {
+  box-sizing: border-box;
+}
+

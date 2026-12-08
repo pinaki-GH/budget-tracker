@@ -405,6 +405,10 @@ const availableMonths =
 
       <h1>{editingId ? 'Edit Expense' : 'Expense Tracking (based on Actual Consumption)'}</h1>
 
+      <div className="expense-form-card">
+  <h2>{editingId ? 'Edit Expense Details' : 'Enter Expense Details'}</h2>
+  <div className="expense-form-grid">
+
       {/* Vendor */}
       <input
         placeholder="Vendor"
@@ -533,15 +537,16 @@ const availableMonths =
 
 <br /><br />    
 
-      {editingId ? (
-        <button onClick={handleUpdate}>
-          Update
-        </button>
-      ) : (
-        <button onClick={handleSubmit}>
-          Save
-        </button>
-      )}
+        </div>
+
+  <div className="expense-form-actions">
+    {editingId ? (
+      <button onClick={handleUpdate}>Update Expense</button>
+    ) : (
+      <button onClick={handleSubmit}>Save Expense</button>
+    )}
+  </div>
+</div>
 
       <hr style={{ margin: '30px 0' }} />
 

@@ -295,7 +295,7 @@ const availableMonths =
 
   const chartExpenses = expenses.filter((e) => {
     return (
-      e.type === 'Consumed' &&
+      ['Consumed', 'Reversal - Correction'].includes(e.type) &&
       e.costForYear &&
       e.costForMonth &&
       (!filterYear || e.year === filterYear) &&

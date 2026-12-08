@@ -365,7 +365,7 @@ const availableMonths =
 
 
   return (
-    <div style={{ padding: 20 }}>
+    <div className="expense-page">
 
       {/* Navigation */}
       <div style={{ marginBottom: 20 }}>

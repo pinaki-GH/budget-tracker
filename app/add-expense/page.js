@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import AppHeader from '../../components/AppHeader'
 
 import {
   saveExpense,
@@ -367,6 +368,7 @@ const availableMonths =
   return (
     <div className="expense-page">
 
+    <AppHeader />
       {/* Navigation */}
       <div className="expense-navigation">
         <Link href="/">

@@ -498,7 +498,8 @@ const availableMonths =
         <option value="">Select Type</option>
         <option value="Consumed">Consumed</option>
         <option value="Accrual">Accrual</option>
-        <option value="Reversal">Reversal</option>
+        <option value="Reversal - Accrual">Reversal - Accrual</option>
+        <option value="Reversal - Correction">Reversal - Correction</option>
       </select>
 
       <br /><br />
@@ -834,7 +835,7 @@ const availableMonths =
 
       <td>
         {isEditing
-          ? selectInput('type', ['Consumed', 'Accrual', 'Reversal'].map(v => ({ value: v, label: v })))
+          ? selectInput('type', ['Consumed', 'Accrual', 'Reversal - Accrual', 'Reversal - Correction'].map(v => ({ value: v, label: v })))
           : e.type || '—'}
       </td>
 

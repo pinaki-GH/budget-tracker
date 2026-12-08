@@ -30,7 +30,7 @@ export default function AddExpense() {
   const [inlineEdit, setInlineEdit] = useState(null)
 
   // Filters
-  const [filterYear, setFilterYear] = useState('')
+  const [filterYear, setFilterYear] = useState(String(new Date().getFullYear()))
   const [filterQuarter, setFilterQuarter] =
     useState('')
   const [filterProject, setFilterProject] =
@@ -299,7 +299,7 @@ const availableMonths =
       ['Consumed', 'Reversal - Correction'].includes(e.type) &&
       e.costForYear &&
       e.costForMonth &&
-      (!filterYear || e.year === filterYear) &&
+      (!filterYear || e.costForYear === filterYear) &&
       (!filterQuarter || e.quarter === filterQuarter) &&
       (!filterQuarter || quarterMonths[filterQuarter]?.some((month) => month.value === e.costForMonth)) &&
       (!filterMonth || e.costForMonth === filterMonth) &&

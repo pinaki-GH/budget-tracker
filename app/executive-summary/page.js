@@ -1988,7 +1988,7 @@ export default function ExecutiveSummary() {
         </p>
       </div>
 
-      <div style={cardStyle}>
+      <div className="executive-filter-card">
 
         <h2
           style={{
@@ -1998,9 +1998,7 @@ export default function ExecutiveSummary() {
           Filters
         </h2>
 
-        <div
-          style={filterGridStyle}
-        >
+        <div className="executive-filter-grid">
 
           <div>
             <label>

@@ -285,11 +285,6 @@ body {
   border-color: #19466f;
 }
 
-.expense-navigation button:hover {
-  background: #315b91;
-  border-color: #315b91;
-}
-
 .expense-table-card table {
   width: 100%;
   min-width: 1200px;

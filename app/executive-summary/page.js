@@ -2234,7 +2234,7 @@ export default function ExecutiveSummary() {
 
           <div
             style={{
-              fontSize: 12,
+              fontSize: 14,
               color: '#64748b',
               marginTop: 3
             }}

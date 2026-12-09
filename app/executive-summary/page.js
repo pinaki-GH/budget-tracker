@@ -2247,6 +2247,7 @@ export default function ExecutiveSummary() {
 
         <label
           style={{
+            color: '#64748b',
             display: 'flex',
             alignItems: 'center',
             gap: 8,

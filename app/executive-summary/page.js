@@ -3135,9 +3135,7 @@ function Section({
 
   return (
 
-    <div
-      style={cardStyle}
-    >
+    <div className="executive-section-card">
 
       <h2
         style={{

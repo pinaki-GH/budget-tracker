@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import AppHeader from '../../components/AppHeader'
 
 import {
   getProjectBudgets,
@@ -1927,7 +1928,8 @@ export default function ExecutiveSummary() {
   ======================================================= */
 
   return (
-    <div style={pageStyle}>
+  <div className="executive-summary-page">
+    <AppHeader />
 
       <div style={cardStyle}>
         <h1

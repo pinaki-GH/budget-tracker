@@ -2591,29 +2591,21 @@ export default function ExecutiveSummary() {
 
         <div
   style={{
-    borderTop: '1px solid #e5e7eb',
-    marginTop: 16,
-    paddingTop: 16
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#1e293b'
   }}
 >
-  <div
-    style={{
-      fontSize: 24,
-      fontWeight: 'bold',
-      color: '#1e293b'
-    }}
-  >
-    {formatCurrency(totalProjectionSEK)}
-  </div>
+  {formatCurrency(totalProjectionSEK)}
+</div>
 
-  <div
-    style={{
-      color: '#666',
-      marginTop: 2
-    }}
-  >
-    Total Staff and Service Projection
-  </div>
+<div
+  style={{
+    color: '#666',
+    marginBottom: 15
+  }}
+>
+  Total Staff and Service Projection
 </div>    
             
           <SummaryLine

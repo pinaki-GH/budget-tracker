@@ -1954,51 +1954,39 @@ export default function ExecutiveSummary() {
       </div>
 
 
-      <div
-        style={{
-          marginBottom: 20
-        }}
-      >
-        <Link href="/">
-          <button>
-            Dashboard
-          </button>
-        </Link>
+      <div className="expense-navigation">
+  <Link href="/">
+    <button>Dashboard</button>
+  </Link>
 
-        <Link
-          href="/project-budgets"
-          style={{
-            marginLeft: 10
-          }}
-        >
-          <button>
-            Project Budgets
-          </button>
-        </Link>
+  <Link href="/project-budgets">
+    <button>Project Budgets</button>
+  </Link>
 
-        <Link
-          href="/projections"
-          style={{
-            marginLeft: 10
-          }}
-        >
-          <button>
-            Projection Planning
-          </button>
-        </Link>
+  <Link href="/projected-spend">
+    <button>Projected Spend</button>
+  </Link>
 
-        <Link
-          href="/add-expense"
-          style={{
-            marginLeft: 10
-          }}
-        >
-          <button>
-            Expense Tracking
-          </button>
-        </Link>
-      </div>
+  <Link href="/executive-summary">
+    <button>Executive Summary</button>
+  </Link>
 
+  <Link href="/forex-rates">
+    <button>Forex Rates</button>
+  </Link>
+
+  <Link href="/resource-master">
+    <button>Resource Master</button>
+  </Link>
+
+  <Link href="/leave-data">
+    <button>Leave Data</button>
+  </Link>
+
+  <Link href="/projections">
+    <button>Projection Planning</button>
+  </Link>
+</div>
 
       <div style={cardStyle}>
 

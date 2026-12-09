@@ -2589,21 +2589,7 @@ export default function ExecutiveSummary() {
           title="Projection Composition"
         >
 
-          <SummaryLine
-            label="Staff Cost"
-            value={formatCurrency(
-              totalStaffProjectionSEK
-            )}
-          />
-
-          <SummaryLine
-            label="Service Cost"
-            value={formatCurrency(
-              totalServiceProjectionSEK
-            )}
-          />
-
-          <div
+        <div
   style={{
     borderTop: '1px solid #e5e7eb',
     marginTop: 16,
@@ -2628,7 +2614,23 @@ export default function ExecutiveSummary() {
   >
     Total Staff and Service Projection
   </div>
-</div>
+</div>    
+            
+          <SummaryLine
+            label="Staff Cost"
+            value={formatCurrency(
+              totalStaffProjectionSEK
+            )}
+          />
+
+          <SummaryLine
+            label="Service Cost"
+            value={formatCurrency(
+              totalServiceProjectionSEK
+            )}
+          />
+
+          
 
         </Section>
 

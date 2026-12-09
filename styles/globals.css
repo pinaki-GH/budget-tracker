@@ -635,3 +635,41 @@ body {
   color: #64748b;
   font-size: 14px;
 }
+
+/* Executive Summary - Independent Table Scrolling */
+
+.executive-summary-page .executive-table-scroll {
+  max-height: 420px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+}
+
+.executive-summary-page .executive-table-scroll table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.executive-summary-page .executive-table-scroll th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #eaf0f7;
+  color: #263d59;
+  padding: 14px 12px;
+  white-space: nowrap;
+  border-bottom: 1px solid #dce3ec;
+}
+
+.executive-summary-page .executive-table-scroll td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.executive-summary-page .executive-table-scroll tbody tr:hover {
+  background: #f7faff;
+}

@@ -612,3 +612,26 @@ body {
     font-size: 20px;
   }
 }
+
+/* Executive Summary - Section Cards */
+
+.executive-summary-page .executive-section-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.executive-summary-page .executive-section-card h2 {
+  color: #245b91;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.executive-summary-page .executive-section-card p {
+  color: #64748b;
+  font-size: 14px;
+}

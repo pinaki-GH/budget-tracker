@@ -2228,8 +2228,8 @@ export default function ExecutiveSummary() {
       >
 
         <div>
-          <strong style={{ color: '#172b4d' }}>
-              Display Values
+          <strong style={{ color: '#245b91' }}>
+            Display Values
           </strong>
 
           <div

@@ -3056,37 +3056,33 @@ function KPI({
   return (
 
     <div
-      className="kpiCard"
-      style={{
-        ...kpiCardStyle,
-        borderLeft:
-          positive !== undefined
-            ? `5px solid ${
-                positive
-                  ? '#2e7d32'
-                  : '#d32f2f'
-              }`
-            : undefined
-      }}
-    >
+  className="executive-kpi-card"
+  style={{
+    borderLeft:
+      positive !== undefined
+        ? `5px solid ${
+            positive
+              ? '#2e7d32'
+              : '#d32f2f'
+          }`
+        : '5px solid transparent'
+  }}
+>
 
-      <div
-        style={kpiTitleStyle}
-      >
+      <div className="executive-kpi-title">
+  
         {title}
       </div>
 
-      <div
-        style={kpiValueStyle}
-      >
+      <div className="executive-kpi-value">
+  
         {value}
       </div>
 
       {sub && (
 
-        <div
-          style={kpiSubStyle}
-        >
+        <div className="executive-kpi-sub">
+        
           {sub}
         </div>
 

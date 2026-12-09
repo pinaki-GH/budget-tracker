@@ -2603,13 +2603,32 @@ export default function ExecutiveSummary() {
             )}
           />
 
-          <SummaryLine
-            label="Total Projection"
-            value={formatCurrency(
-              totalProjectionSEK
-            )}
-            bold
-          />
+          <div
+  style={{
+    borderTop: '1px solid #e5e7eb',
+    marginTop: 16,
+    paddingTop: 16
+  }}
+>
+  <div
+    style={{
+      fontSize: 24,
+      fontWeight: 'bold',
+      color: '#1e293b'
+    }}
+  >
+    {formatCurrency(totalProjectionSEK)}
+  </div>
+
+  <div
+    style={{
+      color: '#666',
+      marginTop: 2
+    }}
+  >
+    Total Staff and Service Projection
+  </div>
+</div>
 
         </Section>
 

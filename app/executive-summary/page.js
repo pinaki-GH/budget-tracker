@@ -1931,30 +1931,7 @@ export default function ExecutiveSummary() {
   <div className="executive-summary-page">
     <AppHeader />
 
-      <div style={cardStyle}>
-        <h1
-          style={{
-            marginTop: 0,
-            marginBottom: 8
-          }}
-        >
-          Executive Financial Summary
-        </h1>
-
-        <p
-          style={{
-            margin: 0,
-            color: '#666'
-          }}
-        >
-          Business Sponsor View —
-          Budget, Actual Consumption &
-          Forecast
-        </p>
-      </div>
-
-
-      <div className="expense-navigation">
+  <div className="expense-navigation">
   <Link href="/">
     <button>Dashboard</button>
   </Link>
@@ -1987,6 +1964,29 @@ export default function ExecutiveSummary() {
     <button>Projection Planning</button>
   </Link>
 </div>
+  
+
+      <div style={cardStyle}>
+        <h1
+          style={{
+            marginTop: 0,
+            marginBottom: 8
+          }}
+        >
+          Executive Financial Summary
+        </h1>
+
+        <p
+          style={{
+            margin: 0,
+            color: '#666'
+          }}
+        >
+          Business Sponsor View —
+          Budget, Actual Consumption &
+          Forecast
+        </p>
+      </div>
 
       <div style={cardStyle}>
 

@@ -271,13 +271,18 @@ body {
 }
 
 .expense-navigation button {
-  background: #172b4d;
+  background: #245b91;
   color: #ffffff;
-  border: 1px solid #172b4d;
+  border: 1px solid #245b91;
   padding: 11px 16px;
   border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
+}
+
+.expense-navigation button:hover {
+  background: #19466f;
+  border-color: #19466f;
 }
 
 .expense-navigation button:hover {

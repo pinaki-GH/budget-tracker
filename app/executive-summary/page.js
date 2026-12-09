@@ -2535,7 +2535,7 @@ export default function ExecutiveSummary() {
 
           <div
             style={{
-              fontSize: 30,
+              fontSize: 24,
               fontWeight:
                 'bold'
             }}

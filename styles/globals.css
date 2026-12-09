@@ -396,3 +396,89 @@ body {
   z-index: 5;
   background: #eaf0f7;
 }
+
+/* =================================
+   Executive Summary - Professional UI
+================================= */
+
+.executive-summary-page {
+  min-height: 100vh;
+  padding: 28px;
+  background: #f4f7fb;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.executive-summary-page h1 {
+  color: #172b4d;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.executive-summary-page h2 {
+  color: #172b4d;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.executive-summary-page > div {
+  box-sizing: border-box;
+}
+
+.executive-summary-page button {
+  background: #245b91;
+  color: #fff;
+  border: 1px solid #245b91;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.executive-summary-page button:hover {
+  background: #19466f;
+}
+
+.executive-summary-page input,
+.executive-summary-page select {
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 8px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #334155;
+  font-size: 13px;
+}
+
+.executive-summary-page input:focus,
+.executive-summary-page select:focus {
+  outline: none;
+  border-color: #397bb5;
+  box-shadow: 0 0 0 3px rgba(57, 123, 181, 0.12);
+}
+
+.executive-summary-page table {
+  background: #fff;
+  border: 1px solid #dce3ec;
+  font-size: 13px;
+}
+
+.executive-summary-page th {
+  background: #eaf0f7;
+  color: #263d59;
+  font-weight: 700;
+}
+
+.executive-summary-page th,
+.executive-summary-page td {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+@media (max-width: 700px) {
+  .executive-summary-page {
+    padding: 16px;
+  }
+}

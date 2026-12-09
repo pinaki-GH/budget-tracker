@@ -403,9 +403,10 @@ body {
 
 .expense-table-scroll th {
   position: sticky;
-  top: 0;
-  z-index: 5;
+  top: -1px;
+  z-index: 10;
   background: #eaf0f7;
+  background-clip: padding-box;
 }
 
 .expense-title-card {

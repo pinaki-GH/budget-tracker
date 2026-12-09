@@ -482,3 +482,7 @@ body {
     padding: 16px;
   }
 }
+
+.executive-summary-page .app-header h1 {
+  color: #ffffff;
+}

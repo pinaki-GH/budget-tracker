@@ -508,3 +508,58 @@ body {
 .executive-summary-page .app-header h1 {
   color: #ffffff;
 }
+
+/* Executive Summary - Filter Card */
+
+.executive-filter-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.executive-filter-card h2 {
+  color: #172b4d;
+  font-size: 21px;
+  margin: 0 0 22px;
+}
+
+.executive-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.executive-filter-card label {
+  display: block;
+  color: #334155;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.executive-filter-card select {
+  width: 100%;
+  min-height: 42px;
+}
+
+.executive-filter-card button {
+  margin-top: 22px;
+}
+
+@media (max-width: 800px) {
+  .executive-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .executive-filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .executive-filter-card {
+    padding: 18px;
+  }
+}

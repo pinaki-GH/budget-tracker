@@ -3170,11 +3170,7 @@ function Table({
 
   return (
 
-    <div
-      style={{
-        overflowX: 'auto'
-      }}
-    >
+    <div className="executive-table-scroll">
 
       <table
         style={{

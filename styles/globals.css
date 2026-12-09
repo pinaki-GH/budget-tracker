@@ -402,6 +402,28 @@ body {
   background: #eaf0f7;
 }
 
+.expense-title-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.expense-title-card h1 {
+  color: #172b4d;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.expense-title-card .expense-page-subtitle {
+  color: #64748b;
+  font-size: 16px;
+  margin: 0;
+}
+
 /* =================================
    Executive Summary - Professional UI
 ================================= */

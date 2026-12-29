@@ -690,6 +690,7 @@ const availableMonths =
           <div
             style={{
               display: 'flex',
+              position: 'relative',
               alignItems: 'flex-end',
               gap: 12,
               height: 280,
@@ -698,7 +699,23 @@ const availableMonths =
               borderBottom: '1px solid #999'
             }}
           >
-            {monthlyConsumedTotals.map((month) => {
+            
+          {averageMonthlyConsumed > 0 && (
+  <div
+    title={`Average monthly consumption: SEK ${averageMonthlyConsumed.toFixed(2)}`}
+    style={{
+      position: 'absolute',
+      left: 10,
+      right: 10,
+      bottom: `${averageLineHeight + 48}px`,
+      borderTop: '2px dashed #E67E22',
+      pointerEvents: 'none',
+      zIndex: 2
+    }}
+  />
+)}
+          
+          {monthlyConsumedTotals.map((month) => {
               const barHeight =
                 maxMonthlyConsumed > 0
                   ? (month.amount / maxMonthlyConsumed) * 200
@@ -759,6 +776,37 @@ const availableMonths =
               )
             })}
           </div>
+<div
+  style={{
+    display: 'flex',
+    alignItems: 'center',
+    gap: 18,
+    marginTop: 12,
+    fontSize: 13
+  }}
+>
+  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+    <span
+      style={{
+        width: 12,
+        height: 12,
+        backgroundColor: '#2878B5',
+        borderRadius: 2
+      }}
+    />
+    <span>Monthly Consumption</span>
+  </div>
+
+  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+    <span
+      style={{
+        width: 18,
+        borderTop: '2px dashed #E67E22'
+      }}
+    />
+    <span>Average Monthly Consumption</span>
+  </div>
+</div>
         )}
 
         <p

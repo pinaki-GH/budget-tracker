@@ -830,7 +830,7 @@ const availableMonths =
   style={{
     textAlign: 'right',
     fontWeight: 'bold',
-    marginTop: 6
+    marginTop: 12
   }}
 >
   Average Monthly Consumption: SEK{' '}

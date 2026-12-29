@@ -776,6 +776,8 @@ const availableMonths =
               )
             })}
           </div>
+
+        )}
 <div
   style={{
     display: 'flex',
@@ -807,8 +809,6 @@ const availableMonths =
     <span>Average Monthly Consumption</span>
   </div>
 </div>
-        )}
-
         <p
           style={{
             textAlign: 'right',

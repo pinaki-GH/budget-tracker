@@ -368,7 +368,18 @@ const availableMonths =
     ...monthlyConsumedTotals.map((month) => month.amount)
   )
 
+  const averageMonthlyConsumed =
+    monthlyConsumedTotals.length > 0
+      ? monthlyConsumedTotals.reduce(
+          (sum, month) => sum + month.amount,
+          0
+        ) / monthlyConsumedTotals.length
+      : 0
 
+  const averageLineHeight =
+    maxMonthlyConsumed > 0
+      ? (averageMonthlyConsumed / maxMonthlyConsumed) * 200
+      : 0
 
   return (
     <div className="expense-page">

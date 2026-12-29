@@ -825,6 +825,22 @@ const availableMonths =
               maximumFractionDigits: 2
             })}
         </p>
+
+       <p
+  style={{
+    textAlign: 'right',
+    fontWeight: 'bold',
+    marginTop: 6
+  }}
+>
+  Average Monthly Consumption: SEK{' '}
+  {averageMonthlyConsumed.toLocaleString('en-IN', {
+    useGrouping: false,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  })}
+</p>   
+      
       </div>
           
       <div className="expense-table-scroll">

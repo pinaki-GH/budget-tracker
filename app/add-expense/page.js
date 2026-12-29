@@ -707,7 +707,7 @@ const availableMonths =
       position: 'absolute',
       left: 10,
       right: 10,
-      bottom: `${averageLineHeight + 48}px`,
+      bottom: `${averageLineHeight + 34}px`,
       borderTop: '2px dashed #E67E22',
       pointerEvents: 'none',
       zIndex: 2

@@ -757,7 +757,7 @@ const availableMonths =
                       width: '70%',
                       height: `${barHeight}px`,
                       minHeight: month.amount > 0 ? 2 : 0,
-                      backgroundColor: '#2878B5',
+                      backgroundColor: month.amount > averageMonthlyConsumed ? '#DC6B6B' : '#3A9B75',
                       borderRadius: '4px 4px 0 0'
                     }}
                   />
@@ -787,17 +787,31 @@ const availableMonths =
     fontSize: 13
   }}
 >
+  <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
     <span
       style={{
         width: 12,
         height: 12,
-        backgroundColor: '#2878B5',
+        backgroundColor: '#3A9B75',
         borderRadius: 2
       }}
     />
-    <span>Monthly Consumption</span>
+    <span>Below Average</span>
   </div>
+
+  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+    <span
+      style={{
+        width: 12,
+        height: 12,
+        backgroundColor: '#DC6B6B',
+        borderRadius: 2
+      }}
+    />
+    <span>Above Average</span>
+  </div>
+</div>
 
   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
     <span

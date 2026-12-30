@@ -380,7 +380,11 @@ const availableMonths =
     maxMonthlyConsumed > 0
       ? (averageMonthlyConsumed / maxMonthlyConsumed) * 200
       : 0
-
+  
+  const showAnnualAverage = Boolean(
+  filterYear && !filterQuarter && !filterMonth
+  )
+  
   return (
     <div className="expense-page">
 
@@ -700,7 +704,7 @@ const availableMonths =
             }}
           >
             
-          {averageMonthlyConsumed > 0 && (
+          {showAnnualAverage && averageMonthlyConsumed > 0 && (
   <div
     title={`Average monthly consumption: SEK ${averageMonthlyConsumed.toFixed(2)}`}
     style={{
@@ -737,8 +741,14 @@ const availableMonths =
                   <span
                     style={{
                       fontSize: 14,
+                      fontWeight: 600,
                       marginBottom: 5,
-                      whiteSpace: 'nowrap'
+                      whiteSpace: 'nowrap',
+                      position: 'relative',
+                      zIndex: 3,
+                      backgroundColor: '#F8FAFC',
+                      padding: '2px 4px',
+                      borderRadius: 3
                     }}
                   >
                     {month.amount > 0 && month.amount.toLocaleString(
@@ -813,6 +823,7 @@ const availableMonths =
   </div>
 </div>
 
+  {showAnnualAverage && (
   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
     <span
       style={{
@@ -822,6 +833,8 @@ const availableMonths =
     />
     <span>Average Monthly Consumption</span>
   </div>
+)}
+      
 </div>
         <p
           style={{
@@ -840,6 +853,7 @@ const availableMonths =
             })}
         </p>
 
+ {showAnnualAverage && (
        <p
   style={{
     textAlign: 'right',
@@ -849,6 +863,8 @@ const availableMonths =
     marginTop: 12
   }}
 >
+)}
+
   Average Monthly Consumption: SEK{' '}
   {averageMonthlyConsumed.toLocaleString('en-IN', {
     useGrouping: false,

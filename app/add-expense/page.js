@@ -813,8 +813,8 @@ const availableMonths =
           style={{
             textAlign: 'right',
             fontWeight: 'bold',
-            fontSize: 16,
-            color: '#64748b',
+            //fontSize: 16,
+            //color: '#64748b',
             marginTop: 12
           }}
         >
@@ -832,6 +832,8 @@ const availableMonths =
   style={{
     textAlign: 'right',
     fontWeight: 'bold',
+    fontSize: 16,
+    color: '#64748b',
     marginTop: 12
   }}
 >

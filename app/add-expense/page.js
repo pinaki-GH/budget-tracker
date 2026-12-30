@@ -854,24 +854,23 @@ const availableMonths =
         </p>
 
  {showAnnualAverage && (
-       <p
-  style={{
-    textAlign: 'right',
-    fontWeight: 'bold',
-    fontSize: 16,
-    color: '#64748b',
-    marginTop: 12
-  }}
->
-)}
-
-  Average Monthly Consumption: SEK{' '}
-  {averageMonthlyConsumed.toLocaleString('en-IN', {
-    useGrouping: false,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  })}
-</p>   
+  <p
+    style={{
+      textAlign: 'right',
+      fontWeight: 'bold',
+      fontSize: 16,
+      color: '#64748b',
+      marginTop: 12
+    }}
+  >
+    Average Monthly Consumption: SEK{' '}
+    {averageMonthlyConsumed.toLocaleString('en-IN', {
+      useGrouping: false,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    })}
+  </p>
+)}   
       
       </div>
           

@@ -2280,7 +2280,7 @@ export default function ExecutiveSummary() {
       =================================================== */}
 
       <Section
-        title="Budget vs Actual vs Projection"
+        title="Budget vs Projection vs Actual"
         subtitle={`Quarterly financial position for ${yearFilter}.`}
       >
 

@@ -1603,15 +1603,15 @@ export default function ExecutiveSummary() {
                 ...row,
                 eac,
                 variance:
-                  row.budget -
-                  eac,
-                actualUtilization:
-                  row.budget > 0
-                    ? (
-                        row.actual /
-                        row.budget
-                      ) * 100
-                    : 0
+                  eac -
+                  row.projection,
+                projectionUtilization:
+                  row.projection > 0
+                  ? (
+                      eac /
+                      row.projection
+                    ) * 100
+                  : 0
               }
             }
           )
@@ -2667,11 +2667,11 @@ export default function ExecutiveSummary() {
               </th>
 
               <th style={thStyle}>
-                Forecast Variance
+                Projection Variance
               </th>
 
               <th style={thStyle}>
-                Actual Utilization
+                Projection Utilization
               </th>
             </tr>
           </thead>
@@ -2745,7 +2745,7 @@ export default function ExecutiveSummary() {
                       style={tdStyle}
                     >
                       {formatPercent(
-                        row.actualUtilization
+                        row.projectionUtilization
                       )}
                     </td>
 

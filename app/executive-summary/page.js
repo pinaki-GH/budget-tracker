@@ -6,6 +6,7 @@ import AppHeader from '../../components/AppHeader'
 
 import {
   getProjectBudgets,
+  getBudgets,
   getExpenses,
   getForexRates,
   getProjections,
@@ -422,6 +423,9 @@ export default function ExecutiveSummary() {
   const [budgets, setBudgets] =
     useState([])
 
+  const [savedProjectedSpends, setSavedProjectedSpends] = 
+    useState([])
+
   const [expenses, setExpenses] =
     useState([])
 
@@ -486,6 +490,10 @@ export default function ExecutiveSummary() {
   useEffect(() => {
     setBudgets(
       getProjectBudgets()
+    )
+
+    setSavedProjectedSpends(
+      getBudgets()
     )
 
     setExpenses(
@@ -692,6 +700,11 @@ export default function ExecutiveSummary() {
 
   const filteredServiceProjections =
     serviceProjections.filter(
+      matchesCommonFilters
+    )
+
+  const filteredSavedProjectedSpends =
+    savedProjectedSpends.filter(
       matchesCommonFilters
     )
 
@@ -1556,26 +1569,27 @@ export default function ExecutiveSummary() {
               )
         )
 
-        filteredStaffProjections.forEach(
-          item =>
-            ensure(
-              item.purpose
-            ).projection +=
-              calculateStaffQuarter(
-                item
-              )
-        )
+        filteredSavedProjectedSpends.forEach(
+          (item) => {
 
-        filteredServiceProjections.forEach(
-          item =>
-            ensure(
-              item.purpose
-            ).projection +=
-              convertToSEK(
-                item.projectedBudget,
-                item.currency
-              )
-        )
+          const key = item.purpose || 'Unspecified'
+
+          if (!map[key]) {
+            map[key] = {
+            purpose: key,
+            budget: 0,
+            actual: 0,
+            projection: 0
+            }
+          }
+
+        map[key].projection +=
+          convertToSEK(
+          item.total_budget,
+          item.currency
+          )
+        }
+      )
 
         return Object.values(map)
           .map(
@@ -1613,6 +1627,7 @@ export default function ExecutiveSummary() {
       [
         filteredBudgets,
         filteredExpenses,
+        filteredSavedProjectedSpends,
         filteredStaffProjections,
         filteredServiceProjections,
         resources,
@@ -2644,11 +2659,11 @@ export default function ExecutiveSummary() {
               </th>
 
               <th style={thStyle}>
-                Actual
-              </th>
-
-              <th style={thStyle}>
                 Projection
+              </th>  
+              
+              <th style={thStyle}>
+                Actual
               </th>
 
               <th style={thStyle}>
@@ -2704,7 +2719,7 @@ export default function ExecutiveSummary() {
                       style={tdStyle}
                     >
                       {formatCurrency(
-                        row.actual
+                        row.projection
                       )}
                     </td>
 
@@ -2712,10 +2727,11 @@ export default function ExecutiveSummary() {
                       style={tdStyle}
                     >
                       {formatCurrency(
-                        row.projection
+                        row.actual
                       )}
                     </td>
 
+                    
                     <VarianceCell
                       value={
                         row.variance

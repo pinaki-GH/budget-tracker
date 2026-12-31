@@ -2644,10 +2644,6 @@ export default function ExecutiveSummary() {
               </th>
 
               <th style={thStyle}>
-                Budget
-              </th>
-
-              <th style={thStyle}>
                 Actual
               </th>
 
@@ -2673,7 +2669,7 @@ export default function ExecutiveSummary() {
 
               <tr>
                 <td
-                  colSpan="6"
+                  colSpan="5"
                   style={{
                     ...tdStyle,
                     textAlign:
@@ -2702,14 +2698,6 @@ export default function ExecutiveSummary() {
                       <strong>
                         {row.purpose}
                       </strong>
-                    </td>
-
-                    <td
-                      style={tdStyle}
-                    >
-                      {formatCurrency(
-                        row.budget
-                      )}
                     </td>
 
                     <td

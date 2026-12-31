@@ -1725,8 +1725,8 @@ export default function ExecutiveSummary() {
                 ...row,
                 eac,
                 variance:
-                  row.budget -
-                  eac,
+                  eac -
+                  row.projection,
                 utilization:
                   row.budget > 0
                     ? (
